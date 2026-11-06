@@ -285,6 +285,7 @@ body {
   height: auto;
   background: #05030d;
   cursor: crosshair;
+  touch-action: manipulation; /* pas de zoom au double-tap sur mobile */
 }
 
 .overlay {
@@ -388,4 +389,69 @@ body {
 .tower-btn-cost {
   font-size: 12px;
   color: var(--muted);
+}
+
+/* Mobile : marges réduites, HUD et panneau de tours plus compacts. */
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+    align-items: flex-start;
+  }
+
+  .app,
+  #game-wrapper {
+    gap: 10px;
+  }
+
+  .map-select-card {
+    padding: 24px 20px;
+  }
+
+  .game-title {
+    font-size: 18px;
+  }
+
+  .hud {
+    padding: 10px 12px;
+    justify-content: center;
+  }
+
+  .hud-stats {
+    gap: 12px;
+  }
+
+  .hud-actions {
+    width: 100%;
+  }
+
+  .hud-actions .action-btn {
+    flex: 1;
+  }
+
+  .action-btn {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .tower-panel {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .tower-btn {
+    min-width: 64px;
+    padding: 8px 4px;
+  }
+
+  .tower-btn-name {
+    font-size: 12px;
+  }
+
+  .tower-btn-cost {
+    font-size: 11px;
+  }
+
+  .tower-info-stats {
+    min-width: 0;
+  }
 }

@@ -52,20 +52,34 @@ export function setupUI(game, canvas) {
     });
   });
 
-  canvas.addEventListener('mousemove', (event) => {
+  // Le canevas est dessiné en 800x520 mais affiché à la largeur de l'écran (CSS width: 100%).
+  // On convertit donc la position du pointeur (pixels affichés) en pixels du canevas avant de trouver la case.
+  function eventToCell(event) {
     const rect = canvas.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-    game.hoverCell = pixelToCell(x, y);
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const x = (event.clientX - rect.left) * scaleX;
+    const y = (event.clientY - rect.top) * scaleY;
+    return pixelToCell(x, y);
+  }
+
+  // Pointer events : un seul code pour la souris, le stylet et le tactile.
+  canvas.addEventListener('pointermove', (event) => {
+    game.hoverCell = eventToCell(event);
   });
 
-  canvas.addEventListener('mouseleave', () => {
-    game.hoverCell = null;
+  // Au doigt il n'y a pas de survol : on affiche l'aperçu (case + portée) là où l'on touche.
+  canvas.addEventListener('pointerdown', (event) => {
+    game.hoverCell = eventToCell(event);
   });
 
-  canvas.addEventListener('click', () => {
-    if (!game.hoverCell) return;
-    const { col, row } = game.hoverCell;
+  canvas.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') game.hoverCell = null;
+  });
+
+  canvas.addEventListener('click', (event) => {
+    const { col, row } = eventToCell(event);
+    game.hoverCell = { col, row };
     const existingTower = game.towerAt(col, row);
 
     if (existingTower) {
