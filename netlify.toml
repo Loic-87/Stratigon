@@ -1,0 +1,5 @@
+# Netlify compile le jeu avec Vite (JS et CSS minifiés, sans source map)
+# et publie seulement le dossier dist/ : le code source reste privé.
+[build]
+  command = "npm run build"
+  publish = "dist"
