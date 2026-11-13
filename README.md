@@ -1,4 +1,4 @@
-# Neon Defense
+# Stratigon
 
 Tower defense au style néon/arcade, en **HTML, CSS et JavaScript vanilla** (modules ES, Canvas 2D), sans framework ni dépendance.
 
